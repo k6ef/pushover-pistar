@@ -1,0 +1,25 @@
+[Unit]
+Description=DMR MMDVM Pushover Notifier
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi-star
+Group=pi-star
+ExecStart=/usr/bin/python3 /home/pi-star/dmr_tg_pushover.py --config /home/pi-star/dmr_tg_pushover.ini
+Restart=always
+RestartSec=2
+
+# Optional hardening (safe defaults)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/var/log/pi-star
+# If you store config/script under /home/pi-star, allow read access:
+ProtectHome=false
+
+[Install]
+WantedBy=multi-user.target
+

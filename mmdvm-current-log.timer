@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily refresh of Pi-Star MMDVM current log symlink
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+

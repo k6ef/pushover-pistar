@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+ln -sf "/var/log/pi-star/MMDVM-$(date +%F).log" /var/log/pi-star/MMDVM-current.log
+

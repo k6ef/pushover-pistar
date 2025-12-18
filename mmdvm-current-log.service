@@ -1,0 +1,8 @@
+[Unit]
+Description=Update Pi-Star MMDVM current log symlink
+
+[Service]
+Type=oneshot
+ExecStart=/bin/ln -sf /var/log/pi-star/MMDVM-%Y-%m-%d.log /var/log/pi-star/MMDVM-current.log
+# ^ this form DOES NOT expand date. Use the script below instead.
+
